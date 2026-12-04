@@ -4,23 +4,70 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行： Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
-```text
+```# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行： Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：EIQSUH45LZ580
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-04T13:01:32.344000+00:00 2026/12/04/[$LATEST]b2078ed7cbc24a3dbdbe125933e89bef Using model: us.amazon.nova-lite-v1:0
+2026-12-04T13:01:36.453000+00:00 2026/12/04/[$LATEST]b2078ed7cbc24a3dbdbe125933e89bef Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！私はオープンアシスタントというAIチャットボットです。質問があれば何でも答えますよ。どうぞよろしくお願いします！あなたが何か質問したり、話したいことがあれば、ぜひ教えてください。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 7, "outputTokens": 50, "totalTokens": 57, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-04T13:01:36.465000+00:00 2026/12/04/[$LATEST]b2078ed7cbc24a3dbdbe125933e89bef REPORT RequestId: 6844fdca-f012-4ff0-bc1d-3f888daad3dd    Duration: 5841.43 ms    Billed Duration: 6162 ms        Memory Size: 128 MB       Max Memory Used: 92 MB  Init Duration: 320.55 ms
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：今回は運営側が用意したファイル構成に従ってコードを実行することで、実装を体験した。しかし、本来最も難しいのは、これらのファイルを用意するところであると考えるので、各ファイルと記述内容について、AIも活用してもう少し理解を深めたい。
 
 ## 宿題
 

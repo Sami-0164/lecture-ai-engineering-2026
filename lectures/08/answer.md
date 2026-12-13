@@ -15,7 +15,12 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
-- 結果：
-- 気づき・疑問：
+- 取り組んだレベル：実装
+- やったこと：gate.pyその他のファイルを書き換え、出典に書いたページが、検索で取得したページに含まれるかを確かめるルールを足した。具体的に書き換えた内容は以下のとおり：
+    - gate.py：
+        - CHECK_NAMESに表示に使う名前（出典のページ）を追加。
+        - check_answerのcitedをcited_pagesとcited_lecturesとし、CITATIONから、cited_pageには引用したlectureとpageを、cited_lecturesにはlectureを、それぞれ抜き出して保持する形に書き換え。
+        - その上で、check_answerにcitation_matches_retrievedとして、cited_pagesがrun_caseでつくられるretrievedの中に含まれるかを検証する内容を追加。
+    - lec08_gate.json：ゲート設定として、citation_matches_retrievedを追加。
+- 結果：退行判定されることなく、出典のページの一致をテストに加えることができた。また、出典のページの一致について、テスト内容として加えられていることが、mlflowの画面でも確認できた。
+- 気づき・疑問：gateがどのように設定され、mlflowに追加されているのかのプロセスについて、少し理解することができた。
